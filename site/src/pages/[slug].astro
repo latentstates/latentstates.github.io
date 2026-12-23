@@ -1,0 +1,42 @@
+---
+// Simple page for every project that does not have its own file in this folder yet.
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Credits from '../components/Credits.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import { projects, works, type Project } from '../data/projects';
+
+export function getStaticPaths() {
+  const ownPage = ['ls1'];
+  return projects.filter((p) => !ownPage.includes(p.slug)).map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+interface Props { project: Project }
+const { project: p } = Astro.props;
+---
+<Layout title={p.title} description={p.summary}>
+  <section class="wrap pb-14 pt-36">
+    {!p.reviewed && <p class="mb-5"><span class="draft">Short version, page still to be written</span></p>}
+    <h1>{p.title}</h1>
+    <p class="lead mt-6">{p.summary}</p>
+  </section>
+  <section class="wrap">
+    <div class="split" style="align-items:start">
+      <Image src={p.image} alt={p.alt} widths={[640, 1280]} sizes="(min-width: 860px) 600px, 100vw" class="max-h-[760px] w-full object-cover" />
+      <div>
+        <div class="prose">{p.text.map((t) => <p>{t}</p>)}</div>
+        <dl class="facts mt-8">
+          <div><dt>Where</dt><dd>{p.where}</dd></div>
+          <div><dt>Form</dt><dd>{p.form}, {p.years}</dd></div>
+        </dl>
+        {p.kind === 'work' && <p class="mt-8"><a class="link" href="/metamersion/">Part of Metamersion</a></p>}
+      </div>
+    </div>
+  </section>
+  {p.slug === 'metamersion' && (
+    <section class="wrap band pb-0">
+      <h2 class="mb-10">Our works in Metamersion</h2>
+      <div class="tiles">{works.map((w) => <ProjectTile project={w} />)}</div>
+    </section>
+  )}
+  <Credits credits={p.credits} />
+</Layout>

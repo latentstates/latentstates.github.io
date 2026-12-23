@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import { bySlug, works } from '../data/projects';
+import gate from '../assets/camp/gate.jpg';
+import seeing from '../assets/camp/seeing.jpg';
+import hearing from '../assets/camp/hearing.jpg';
+import tasting from '../assets/camp/tasting.jpg';
+import sharing from '../assets/camp/sharing.jpg';
+
+const camp = bySlug.lsc;
+const metamersion = bySlug.metamersion;
+const earlier = [bySlug['human-open-field'], bySlug.mindcrystal, bySlug.psiloscope];
+const experiments = [
+  { name: 'Seeing', what: 'How we look at the world', image: seeing, alt: 'A participant wearing eye-tracking glasses by the water' },
+  { name: 'Hearing', what: 'Sounds that may not be there', image: hearing, alt: 'A participant in a headset and headphones, pointing a controller' },
+  { name: 'Tasting', what: 'How we recognise and name flavours', image: tasting, alt: 'Two people facing each other in the tasting booth' },
+  { name: 'Sharing', what: 'Interviews about lived experience', image: sharing, alt: 'A small group sitting close together around a table outdoors' },
+];
+const widths = [640, 1280, 1600];
+---
+<Layout description="A programme of experiments, exhibitions and gatherings on hidden states of mind, based in Lisbon.">
+  <section class="hero">
+    <Image src={gate} alt="The lit entrance to Latent States Camp at night, with people watching a screen beyond it" widths={widths} sizes="100vw" loading="eager" />
+    <div class="wrap">
+      <h1>What is it like to experience?</h1>
+      <p class="lead mt-6">Latent States is a programme of experiments, exhibitions and gatherings on hidden states of mind. Each project brings together its own group of scientists, artists and participants.</p>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap band">
+    <div class="split">
+      <Image src={camp.image} alt={camp.alt} widths={widths} sizes="(min-width: 860px) 600px, 100vw" />
+      <div>
+        <h2>{camp.title}</h2>
+        <p class="meta mt-3">{camp.where}, {camp.years}</p>
+        <p class="lead mt-5">{camp.summary}</p>
+        <p class="mt-6"><a class="link" href="/lsc/">Visit the camp</a></p>
+      </div>
+    </div>
+    <div class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+      {experiments.map((e) => (
+        <figure>
+          <Image src={e.image} alt={e.alt} widths={[400, 800]} sizes="(min-width: 1024px) 300px, 50vw" class="aspect-[4/5] w-full object-cover" />
+          <figcaption><span class="block text-[19px] text-[var(--ink)]">{e.name}</span>{e.what}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-[var(--raised)]">
+    <div class="wrap band">
+      <div class="split flip">
+        <Image src={metamersion.image} alt={metamersion.alt} widths={widths} sizes="(min-width: 860px) 600px, 100vw" />
+        <div>
+          <h2>{metamersion.title}</h2>
+          <p class="meta mt-3">{metamersion.where}, {metamersion.years}</p>
+          <p class="lead mt-5">{metamersion.summary}</p>
+          <p class="mt-6"><a class="link" href="/metamersion/">See the three editions</a></p>
+        </div>
+      </div>
+      <h3 class="mb-6 mt-16">Our works in Metamersion</h3>
+      <div class="tiles">{works.map((p) => <ProjectTile project={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="wrap band">
+    <h2 class="mb-10">Earlier projects</h2>
+    <div class="tiles">{earlier.map((p) => <ProjectTile project={p} />)}</div>
+  </section>
+</Layout>

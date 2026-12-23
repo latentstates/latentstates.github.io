@@ -10,7 +10,7 @@ Replace these HTML comments with actual content:
 |:--|:--|:--|
 | `<!-- TITLE -->` | `<title>` tag | Page title (appears before " — Latent States") |
 | `<!-- DESCRIPTION -->` | `<meta>` tag | One-line summary for search engines / link previews |
-| `<!-- NAV -->` | Inside `.nav-links` | Navigation links (People, About, etc.) |
+| `<!-- NAV -->` | Inside `.nav-links` | Navigation links (About; people are credited on each project, not on a People page) |
 | `<!-- CONTENT -->` | Between `</nav>` and `<footer>` | Page body — use `.section` (720px prose), `.section-wide` (1200px layouts), or `.grid-section` (12-col) |
 
 ## Identity
