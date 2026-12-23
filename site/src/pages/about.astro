@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import sign from '../assets/camp/sign.jpg';
+---
+<Layout title="About" description="Latent States is a programme of experiments, exhibitions and gatherings on hidden states of mind, based in Lisbon.">
+  <section class="wrap pb-14 pt-36">
+    <h1>About</h1>
+    <p class="lead mt-8">Latent States is a programme of experiments, exhibitions and gatherings on hidden states of mind. It began in 2016 and is based in Lisbon.</p>
+  </section>
+  <section class="wrap pb-24">
+    <div class="split" style="align-items:start">
+      <Image src={sign} alt="A hand-painted sign reading Do not enter, experiment in progress, with the word not crossed out" widths={[640, 1280]} sizes="(min-width: 860px) 600px, 100vw" />
+      <div class="prose">
+        <p>Much of what we want to know about experience is hard to study in a laboratory. A quiet room and a simple task make measurement easier, but they also take away much of what makes an experience what it is.</p>
+        <p>So we work in places where people are already curious and paying attention: at festivals, in museums and in exhibitions. Some projects are experiments. Some are artworks. Several are both.</p>
+        <p>There is no permanent group. Each project has its own team of scientists, artists and engineers, and everyone who made it is credited on its page.</p>
+        <p><span class="draft">To decide: one line here on who started or directs the programme</span></p>
+        <p>Many of the projects were made with the <a class="link" href="https://mainenlab.org">Mainen Lab</a> at the <a class="link" href="https://www.fchampalimaud.org">Champalimaud Foundation</a>. <a class="link" href="/metamersion/">Metamersion</a> was part of the foundation’s <a class="link" href="https://www.fchampalimaud.org/education-art-science/art-science">Bridges to the Unknown</a> programme.</p>
+        <p>To get in touch, write to <a class="link" href="mailto:latentstates@gmail.com">latentstates@gmail.com</a>.</p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,5 +1,6 @@
 # Keep internal notes off the public site.
 exclude:
+  - site
   - thread.md
   - README.md
   - "*.py"

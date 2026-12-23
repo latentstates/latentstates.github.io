@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { project: p } = Astro.props;
+---
+<a class="tile" href={`/${p.slug}/`}>
+  <Image src={p.image} alt={p.alt} widths={[400, 800]} sizes="(min-width: 700px) 400px, 100vw" />
+  <h3>{p.title}</h3>
+  <span class="meta">{p.form}, {p.years}</span>
+  <p>{p.summary}</p>
+</a>

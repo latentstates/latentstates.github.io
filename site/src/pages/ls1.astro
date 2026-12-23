@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Credits from '../components/Credits.astro';
+import { bySlug } from '../data/projects';
+import poster from '../assets/ls1/hero-poster.jpg';
+import terminal from '../assets/ls1/install-vr-experience-chatbot.jpg';
+import fitting from '../assets/ls1/install-dscf8933.jpg';
+import words from '../assets/ls1/install-dscf8818.jpg';
+import headset from '../assets/ls1/install-vr-experience.jpg';
+import seated from '../assets/ls1/install-vr-experience2.jpg';
+import screens from '../assets/ls1/install-film-experience1.jpg';
+import aged from '../assets/ls1/still-aged-siori-lee-ai.jpg';
+import hands from '../assets/ls1/still-banana-hands-ai.jpg';
+import castle from '../assets/ls1/still-sand-castle-ai.jpg';
+import whale from '../assets/ls1/still-the-whale-ai.jpg';
+import roundTable from '../assets/ls1/install-round-table.jpg';
+
+const project = bySlug.ls1;
+const half = { widths: [640, 1200], sizes: '(min-width: 860px) 600px, 100vw' };
+const stills = [
+  { image: aged, alt: 'The main character’s face in a hand mirror, aged by several decades' },
+  { image: hands, alt: 'Two open hands whose fingers are bananas' },
+  { image: castle, alt: 'A sea rock that has become a castle' },
+  { image: whale, alt: 'A white whale floating among bare branches' },
+];
+---
+<Layout title={project.title} description={project.summary}>
+  <section class="hero">
+    <Image src={poster} alt="" widths={[640, 1280, 1600]} sizes="100vw" loading="eager" />
+    <video src="/video/ls1-cube.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="wrap">
+      <h1>{project.title}</h1>
+      <p class="lead mt-6">You sat at an old computer and talked with an AI for about five minutes. It turned what you said into a virtual-reality dream, made only for you.</p>
+    </div>
+  </section>
+
+  <section class="wrap pt-10">
+    <dl class="facts">
+      <div><dt>Shown at</dt><dd><a class="link" href="/metamersion/">Metamersion II: Latent Spaces</a></dd></div>
+      <div><dt>When</dt><dd>26–28 January 2023</dd></div>
+      <div><dt>Where</dt><dd>Champalimaud warehouse, Lisbon</dd></div>
+      <div><dt>Form</dt><dd>{project.form}</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap band">
+    <h2 class="max-w-[18ch]">Could a machine make something meant for one person?</h2>
+    <div class="prose mt-6">
+      <p>In late 2022, AI had just become good at conversation and at making pictures. Neuroscientists, artists, philosophers and AI engineers came together to ask whether it could use both to make an experience that belonged to a single visitor.</p>
+      <p>The piece was also partly an experiment. Studies of the mind usually rely on simple, repetitive tasks. Here people could say anything, and neither they nor the makers knew what would come back.</p>
+    </div>
+  </section>
+
+  <section class="wrap grid gap-[clamp(56px,8vw,112px)] pb-[clamp(56px,8vw,112px)]">
+    <div class="split">
+      <Image src={terminal} alt="Two visitors reading the screen of an old computer terminal" {...half} />
+      <div>
+        <h2>Talk</h2>
+        <p class="prose mt-5">Visitors typed to an AI that spoke in the manner of the philosopher Alan Watts. It asked who they were, what they cared about and what they hoped for.</p>
+      </div>
+    </div>
+    <div class="split flip">
+      <Image src={words} alt="A headset on a black box in blue haze, with lines of conversation projected on the floor" {...half} class="max-h-[760px] w-full object-cover" />
+      <div>
+        <h2>Wait</h2>
+        <p class="prose mt-5">A language model, GPT-3, turned the conversation into a story in six steps, each with its own landscape. An image model, Stable Diffusion, drew the scenes. A technique by Lunar Ring called latent blending then joined them, so that each scene melted into the next without a cut.</p>
+      </div>
+    </div>
+    <div class="split">
+      <Image src={fitting} alt="A guide helping a seated visitor with a headset inside a cube of blue light" {...half} class="max-h-[760px] w-full object-cover" />
+      <div>
+        <h2>Dream</h2>
+        <p class="prose mt-5">Then they sat down inside a cube of light and put on a headset. The scenes surrounded them, with a poem read in the voice of Alan Watts and music generated for that visit. Everyone else in the warehouse could watch from outside the cube.</p>
+      </div>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2">
+      <Image src={headset} alt="A visitor in a headset looking up, in red light" {...half} />
+      <Image src={seated} alt="A visitor sitting still in the cube, in red light" {...half} />
+    </div>
+  </section>
+
+  <section class="bg-[var(--raised)]">
+    <div class="wrap band">
+      <h2>The film</h2>
+      <div class="prose mt-6">
+        <p>A short film by the artist duo mots played nearby. A young woman seems to be trapped in a dream where absurd things keep happening. In a mirror, she sees an older version of herself.</p>
+        <p>The script was written with the help of GPT-3. The images were reworked with Stable Diffusion, and mots trained a model of their own to age the lead actress. They made twenty versions of the film and played them in sync on several screens.</p>
+      </div>
+      <Image src={screens} alt="One large and three small screens in the dark, each showing the same scene from the film" widths={[640, 1280, 1600]} sizes="(min-width: 1240px) 1140px, 100vw" class="mt-10 w-full" />
+      <div class="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {stills.map((s) => <Image src={s.image} alt={s.alt} widths={[400, 800]} sizes="(min-width: 1024px) 280px, 50vw" />)}
+      </div>
+      <p class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+        <a class="link" href="https://player.vimeo.com/video/799494087?h=7360eeadd1">Watch the film</a>
+        <a class="link" href="https://mots.us/work/latent-space">How mots made it</a>
+        <a class="link" href="https://www.youtube.com/watch?v=NWli5tCID0I">Watch the VR experience</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap band">
+    <div class="split">
+      <figure>
+        <Image src={roundTable} alt="Four people in armchairs around a low table at night" {...half} />
+        <figcaption>The round table on how Latent Space I was made, 27 January 2023</figcaption>
+      </figure>
+      <blockquote class="m-0">
+        <p style="font-family:var(--head);font-weight:700;font-size:clamp(24px,2.8vw,34px);line-height:1.25">“Now there are these amazing tools out there. How can we use them to further our mission of understanding people?”</p>
+        <footer class="meta mt-5">Zachary Mainen, at the round table</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <div class="border-t border-[var(--rule)]"><Credits credits={project.credits} /></div>
+</Layout>

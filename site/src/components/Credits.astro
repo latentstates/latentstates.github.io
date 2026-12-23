@@ -1,0 +1,11 @@
+---
+import type { Credit } from '../data/projects';
+interface Props { credits: Credit[] }
+const { credits } = Astro.props;
+---
+<section class="wrap band">
+  <h2 class="mb-8">Credits</h2>
+  <dl class="credits">
+    {credits.map(([role, names]) => <div><dt>{role}</dt><dd>{names}</dd></div>)}
+  </dl>
+</section>
