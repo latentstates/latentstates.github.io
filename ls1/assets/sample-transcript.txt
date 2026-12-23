@@ -1,15 +1,10 @@
 LATENT SPACE 1 — SAMPLE CHAT TRANSCRIPT
-Visitor: name removed
 Date: January 27, 2023
 AI persona: YY (Alan Watts-inspired)
 
 ---
 
-YY: Hello, visitor! My name is YY. Who are you?
-
-Visitor: [name removed]
-
-YY: Nice to meet you! What would you like to tell me about yourself?
+YY: What would you like to tell me about yourself?
 
 Visitor: A bit of a lost soul, spending most of my time on the road. An insatiable
 curiousity, always confused. Permanetly overthinking. A creative schizophrenic.
